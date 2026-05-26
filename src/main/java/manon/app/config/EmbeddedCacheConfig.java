@@ -8,7 +8,6 @@ import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.cache.concurrent.ConcurrentMapCacheManager;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
 import static manon.app.Globals.Properties.CACHE_PROVIDER;
 import static manon.app.Globals.Properties.CACHE_PROVIDER_EMBEDDED;
 
@@ -20,8 +19,6 @@ public class EmbeddedCacheConfig implements CachingConfigurer {
     @Override
     @Bean
     public CacheManager cacheManager() {
-        ConcurrentMapCacheManager cacheManager = new ConcurrentMapCacheManager();
-        cacheManager.setCacheNames(Globals.CacheNames.allCaches());
-        return cacheManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -8,7 +8,6 @@ import org.springframework.retry.annotation.Backoff;
 import org.springframework.retry.annotation.Retryable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
-
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 
@@ -22,14 +21,6 @@ public class PingServiceImpl implements PingService {
     @Override
     @Retryable(maxAttempts = 2, backoff = @Backoff(delay = 50), retryFor = PingException.class)
     public void ping(String encodedUrl) {
-        try {
-            String url = URLDecoder.decode(encodedUrl, StandardCharsets.UTF_8);
-            restTemplate.getForEntity(url, String.class);
-        } catch (Exception e) {
-            if (log.isDebugEnabled()) {
-                log.debug("ping failed due to exception: {}", e.getMessage());
-            }
-            throw new PingException();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

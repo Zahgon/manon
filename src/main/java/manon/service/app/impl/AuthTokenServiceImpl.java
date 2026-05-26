@@ -13,7 +13,6 @@ import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -23,26 +22,23 @@ import java.util.List;
 public class AuthTokenServiceImpl implements AuthTokenService {
 
     private final AuthTokenRepository authTokenRepository;
+
     private final CacheManager cm;
 
     @Override
     public AuthTokenEntity create(String username, LocalDateTime expirationDate) {
-        return authTokenRepository.save(AuthTokenEntity.builder()
-            .username(username)
-            .expirationDate(expirationDate)
-            .build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Cacheable(value = Globals.CacheNames.CACHE_TOKEN_EXISTENCE, key = "#id")
     public boolean exists(long id) {
-        return authTokenRepository.existsById(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeUserTokens(String username) {
-        authTokenRepository.findAllIdByUsername(username).forEach(this::evictTokenExistenceCache);
-        authTokenRepository.deleteAllByUsername(username);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,32 +62,31 @@ public class AuthTokenServiceImpl implements AuthTokenService {
 
     @Override
     public void removeAllExpired() {
-        LocalDateTime now = Tools.now();
-        authTokenRepository.findAllByExpirationDateBefore(now).forEach(this::evictTokenExistenceCache);
-        authTokenRepository.deleteAllByExpirationDateBefore(now);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @ExistForTesting(why = "AuthAdminWSIT")
     public List<AuthTokenEntity> findAll() {
-        return authTokenRepository.findAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @ExistForTesting(why = "AuthAdminWSIT")
     public long count() {
-        return authTokenRepository.count();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @ExistForTesting(why = "AbstractIT")
     @CacheEvict(value = Globals.CacheNames.CACHE_TOKEN_EXISTENCE, allEntries = true)
     public void deleteAll() {
-        authTokenRepository.deleteAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @CacheEvict(value = Globals.CacheNames.CACHE_TOKEN_EXISTENCE, allEntries = true)
     public void evictAllCache() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -11,8 +11,6 @@ public class JobListener implements JobExecutionListener {
 
     @Override
     public void afterJob(JobExecution jobExecution) {
-        log.info("job {} ended in state {}",
-            jobExecution.getJobInstance().getJobName(),
-            jobExecution.getStatus());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

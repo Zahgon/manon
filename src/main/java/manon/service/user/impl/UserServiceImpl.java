@@ -22,7 +22,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
-
 import java.util.Optional;
 
 @Service
@@ -31,127 +30,102 @@ import java.util.Optional;
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
+
     private final PasswordEncoderService passwordEncoderService;
 
     @Override
     public UserEntity readOne(long id) {
-        return userRepository.findById(id).orElseThrow(UserNotFoundException::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public UserWithSnapshotsDto readOneAndFetchUserSnapshotDtos(long id) {
-        return UserMapper.MAPPER.toUserWithSnapshotsDto(
-            userRepository.findAndFetchUserSnapshots(id).orElseThrow(UserNotFoundException::new));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void update(long userId, UserUpdateForm userUpdateForm) {
-        userRepository.update(userId, userUpdateForm.getEmail(), userUpdateForm.getNickname());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Page<UserEntity> findAll(Pageable pageable) {
-        return userRepository.findAll(pageable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<UserEntity> findByUsername(String username) {
-        return userRepository.findByUsername(username);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public UserEntity readByUsername(String username) {
-        return userRepository.findByUsername(username).orElseThrow(UserNotFoundException::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public UserEntity create(UserEntity user) {
-        if (userRepository.existsByUsername(user.getUsername())) {
-            throw new UserExistsException();
-        }
-        return userRepository.save(user.toBuilder()
-            .password(passwordEncoderService.encode(user.getPassword()))
-            .build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void encodeAndSetPassword(long id, String password) {
-        userRepository.setPassword(id, passwordEncoderService.encode(password));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setRegistrationState(long id, RegistrationState registrationState) {
-        userRepository.setRegistrationState(id, registrationState);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void validatePassword(String rawPassword, String encodedPassword) throws PasswordNotMatchException {
-        if (!passwordEncoderService.matches(rawPassword, encodedPassword)) {
-            throw new PasswordNotMatchException();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Page<UserEntity> search(Predicate predicate, Pageable pageable) {
-        if (predicate == null) {
-            return findAll(pageable);
-        } else {
-            return userRepository.findAll(predicate, pageable);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Page<UserEntity> searchByIdentity(String username, String nickname, String email, Pageable pageable) {
-        BooleanBuilder predicate = new BooleanBuilder();
-        if (StringUtils.hasText(username)) {
-            predicate.or(QUserEntity.userEntity.username.equalsIgnoreCase(username));
-        }
-        if (StringUtils.hasText(nickname)) {
-            predicate.or(QUserEntity.userEntity.nickname.equalsIgnoreCase(nickname));
-        }
-        if (StringUtils.hasText(email)) {
-            predicate.or(QUserEntity.userEntity.email.equalsIgnoreCase(email));
-        }
-        return search(predicate.getValue(), pageable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @ExistForTesting
     public UserEntity readOneAndFetchUserSnapshots(long id) {
-        return userRepository.findAndFetchUserSnapshots(id).orElseThrow(UserNotFoundException::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @ExistForTesting
     public long count() {
-        return userRepository.count();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @ExistForTesting
     public UserEntity persist(UserEntity user) {
-        return userRepository.save(user);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @ExistForTesting
     public void existOrFail(long... ids) {
-        for (long id : ids) {
-            if (!userRepository.existsById(id)) {
-                throw new UserNotFoundException();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @ExistForTesting
     public UserIdProjection readIdByUsername(String username) {
-        return userRepository.findVersionByUsername(username).orElseThrow(UserNotFoundException::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @ExistForTesting(why = "AbstractIntegrationTest")
     public void deleteAll() {
-        userRepository.deleteAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

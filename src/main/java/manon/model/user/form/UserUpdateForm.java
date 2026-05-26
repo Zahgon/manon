@@ -6,7 +6,6 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
 import static lombok.AccessLevel.PRIVATE;
 import static manon.document.user.UserEntity.Validation.EMAIL_MAX_LENGTH;
 import static manon.document.user.UserEntity.Validation.EMAIL_SIZE_ERRMSG;
@@ -31,9 +30,6 @@ public final class UserUpdateForm {
 
     @Override
     public String toString() {
-        return "UserUpdateForm{" +
-            "nickname=" + shortenLog(nickname) +
-            ", email=" + shortenLog(email) +
-            '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -37,3 +37,7 @@ nbbuild/
 dist/
 nbdist/
 .nb-gradle/
+
+.aider*
+.commit0_scripts/
+.github/workflows/

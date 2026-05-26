@@ -12,22 +12,20 @@ import org.mapstruct.factory.Mappers;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
-
 import java.util.List;
 import java.util.stream.Collectors;
 
-@Mapper(
-    unmappedSourcePolicy = ReportingPolicy.IGNORE,
-    unmappedTargetPolicy = ReportingPolicy.IGNORE
-)
+@Mapper(unmappedSourcePolicy = ReportingPolicy.IGNORE, unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public abstract class UserMapper {
 
     public static final UserMapper MAPPER = Mappers.getMapper(UserMapper.class);
 
     public abstract UserWithSnapshotsDto toUserWithSnapshotsDto(UserEntity from);
 
-    /** Copy {@link UserEntity} to {@link UserSnapshotEntity} ; nota: <b>returned entity has
-     * no {@code id} and no {@code creationDate}</b>. */
+    /**
+     * Copy {@link UserEntity} to {@link UserSnapshotEntity} ; nota: <b>returned entity has
+     * no {@code id} and no {@code creationDate}</b>.
+     */
     @Mapping(source = "id", target = "id", ignore = true)
     @Mapping(source = "creationDate", target = "creationDate", ignore = true)
     @Mapping(source = "username", target = "userUsername")
@@ -44,12 +42,7 @@ public abstract class UserMapper {
     public abstract List<UserDto> toUserDtoList(List<UserEntity> from);
 
     public Page<UserDto> toUserDtoPage(Page<UserEntity> userEntities, Pageable pageable) {
-        if (userEntities == null) {
-            return null;
-        }
-        List<UserEntity> entitiesList = userEntities.get().collect(Collectors.toList());
-        List<UserDto> dtosList = UserMapper.MAPPER.toUserDtoList(entitiesList);
-        return new PageImpl<>(dtosList, pageable, userEntities.getTotalElements());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract UserPublicInfo toUserPublicInfo(UserEntity from);

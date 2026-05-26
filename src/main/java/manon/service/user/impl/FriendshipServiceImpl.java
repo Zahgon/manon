@@ -12,11 +12,9 @@ import manon.service.user.FriendshipService;
 import manon.util.ExistForTesting;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
 import static manon.model.user.FriendshipEventCode.TARGET_REVOKED_FRIENDSHIP;
 import static manon.model.user.FriendshipEventCode.YOU_REVOKED_FRIENDSHIP;
 
@@ -26,11 +24,12 @@ import static manon.model.user.FriendshipEventCode.YOU_REVOKED_FRIENDSHIP;
 public class FriendshipServiceImpl implements FriendshipService {
 
     private final FriendshipRepository friendshipRepository;
+
     private final FriendshipEventService friendshipEventService;
 
     @Override
     public void revokeFriendship(long userIdFrom, long userIdTo) {
-        deleteFriendship(userIdFrom, userIdTo, YOU_REVOKED_FRIENDSHIP, TARGET_REVOKED_FRIENDSHIP);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("SameParameterValue")
@@ -45,32 +44,28 @@ public class FriendshipServiceImpl implements FriendshipService {
 
     @Override
     public List<UserPublicInfo> findAllPublicInfoFor(long userId) {
-        try (Stream<FriendshipEntity> stream = friendshipRepository.streamAllFor(userId)) {
-            return stream.map(friendship -> UserMapper.MAPPER.toUserPublicInfo(
-                friendship.getRequestFrom().getId() == userId ? friendship.getRequestTo() : friendship.getRequestFrom())
-            ).collect(Collectors.toList());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long countCouple(long userId1, long userId2) {
-        return friendshipRepository.countCouple(userId1, userId2);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FriendshipEntity persist(FriendshipEntity entity) {
-        return friendshipRepository.save(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @ExistForTesting(why = "FriendshipWSIntegrationTest")
     public void deleteAll() {
-        friendshipRepository.deleteAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @ExistForTesting(why = "FriendshipWSIntegrationTest")
     public List<FriendshipEntity> findAllFor(long userId) {
-        return friendshipRepository.findAllFor(userId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

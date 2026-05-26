@@ -8,7 +8,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
 import static manon.app.Globals.API.API_SYS;
 
 @Tag(name = "Ping service.")
@@ -22,6 +21,6 @@ public class PingWS {
     @Operation(summary = "Check that an URL can be reached.")
     @GetMapping("/ping/{encodedUrl}")
     public void ping(@PathVariable("encodedUrl") String encodedUrl) {
-        pingService.ping(encodedUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -15,37 +15,31 @@ import org.springframework.batch.core.repository.JobRestartException;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
-
 import java.util.Collections;
 import java.util.Map;
 
 @Service
 public class JobRunnerServiceImpl implements InitializingBean, JobRunnerService {
 
-    public JobRunnerServiceImpl(JobLauncher launcher,
-                                @Qualifier(UserSnapshotJobConfig.JOB_NAME) Job userSnapshotJob) {
+    public JobRunnerServiceImpl(JobLauncher launcher, @Qualifier(UserSnapshotJobConfig.JOB_NAME) Job userSnapshotJob) {
         this.launcher = launcher;
         this.userSnapshotJob = userSnapshotJob;
     }
 
     private final JobLauncher launcher;
+
     private final Job userSnapshotJob;
 
     private Map<String, Job> jobs;
 
     @Override
     public void afterPropertiesSet() {
-        this.jobs = Collections.singletonMap(UserSnapshotJobConfig.JOB_NAME, userSnapshotJob);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public ExitStatus run(String job)
-        throws JobParametersInvalidException, JobExecutionAlreadyRunningException,
-        JobRestartException, JobInstanceAlreadyCompleteException {
-        if (jobs.containsKey(job)) {
-            return launcher.run(jobs.get(job), todayDateJobParameters()).getExitStatus();
-        }
-        throw new TaskNotFoundException();
+    public ExitStatus run(String job) throws JobParametersInvalidException, JobExecutionAlreadyRunningException, JobRestartException, JobInstanceAlreadyCompleteException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private JobParameters todayDateJobParameters() {

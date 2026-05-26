@@ -7,7 +7,6 @@ import manon.util.HashUtils;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
 import java.security.SecureRandom;
 
 @Getter
@@ -22,11 +21,11 @@ public class PasswordEncoderServiceImpl implements PasswordEncoderService {
 
     @Override
     public String encode(String password) {
-        return encoder.encode(HashUtils.hashRawPassword(password));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean matches(String rawPassword, String encodedPassword) {
-        return rawPassword != null && encodedPassword != null && encoder.matches(HashUtils.hashRawPassword(rawPassword), encodedPassword);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

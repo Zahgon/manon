@@ -20,6 +20,6 @@ package manon.err;
 public abstract class AbstractManagedException extends RuntimeException {
 
     public String getErrorType() {
-        return this.getClass().getSimpleName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

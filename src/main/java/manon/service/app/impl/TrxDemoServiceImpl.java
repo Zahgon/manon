@@ -17,16 +17,7 @@ public class TrxDemoServiceImpl implements TrxDemoService {
     @Override
     @ExistForTesting
     public void createSampleUserThenFail(Class<? extends Throwable> throwableClass) throws Error, Exception {
-        createSampleUser();
-        if (throwableClass.equals(Exception.class)) {
-            throw new Exception();
-        }
-        if (throwableClass.equals(Error.class)) {
-            throw new Error();
-        }
-        if (throwableClass.equals(RuntimeException.class)) {
-            throw new RuntimeException();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void createSampleUser() {

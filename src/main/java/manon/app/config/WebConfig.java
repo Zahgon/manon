@@ -23,31 +23,21 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addResourceHandlers(final ResourceHandlerRegistry registry) {
-        registry.addResourceHandler("swagger-ui.html").addResourceLocations("classpath:/META-INF/resources/");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public ViewResolver viewResolver() {
-        final InternalResourceViewResolver viewResolver = new InternalResourceViewResolver();
-        viewResolver.setPrefix("/WEB-INF/view/");
-        viewResolver.setSuffix(".jsp");
-        return viewResolver;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public HttpFirewall httpFirewall() {
-        StrictHttpFirewall firewall = new StrictHttpFirewall();
-        firewall.setAllowUrlEncodedSlash(true);
-        firewall.setAllowUrlEncodedDoubleSlash(true);
-        firewall.setAllowUrlEncodedPercent(true);
-        return firewall;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public RestTemplate restTemplate(RestTemplateBuilder restTemplateBuilder) {
-        return restTemplateBuilder
-            .connectTimeout(cfg.getHttpclientConnectTimeout())
-            .readTimeout(cfg.getHttpclientReadTimeout())
-            .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

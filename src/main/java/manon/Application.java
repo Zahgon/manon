@@ -23,7 +23,6 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.retry.annotation.EnableRetry;
 import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.annotation.EnableScheduling;
-
 import java.nio.charset.Charset;
 import java.util.List;
 import java.util.stream.Stream;
@@ -40,47 +39,20 @@ import java.util.stream.Stream;
 public class Application extends SpringBootServletInitializer {
 
     private final Cfg cfg;
+
     private final RegistrationService registrationService;
 
     public static void main(String[] args) {
-        SpringApplicationBuilder app = new SpringApplicationBuilder(Application.class);
-
-        // Track and monitor app startup information https://docs.spring.io/spring-boot/api/rest/actuator/startup.html#startup
-        app.applicationStartup(new BufferingApplicationStartup(2048));
-
-        SpringApplication buildapp = app.build();
-        buildapp.addListeners(new ApplicationPidFileWriter());
-        buildapp.addListeners((ApplicationListener<ContextClosedEvent>) event -> {
-            log.info("Shutdown process initiated...");
-            // shutdown the Logback’s working thread gracefully
-            LoggerContext loggerContext = (LoggerContext) LoggerFactory.getILoggerFactory();
-            loggerContext.stop();
-        });
-        ConfigurableApplicationContext ctx = app.run(args);
-        if (log.isDebugEnabled()) {
-            List<String> autoconfig = Stream.of(ctx.getBeanDefinitionNames())
-                .filter(s -> s.startsWith("org.springframework") && s.contains(".autoconfigure."))
-                .sorted().toList();
-            log.debug("Loaded autoconfig: " + autoconfig);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected SpringApplicationBuilder configure(SpringApplicationBuilder application) {
-        return application.web(WebApplicationType.SERVLET).sources(Application.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @PostConstruct
     public void startupHook() {
-        log.info("jvm: [{} {} {} {}], os: [{}], file encoding: [{}], admin username: [{}], actuator username: [{}], Cfg: [{}]",
-            System.getProperty("java.version"),
-            System.getProperty("java.vm.name"),
-            System.getProperty("java.vm.version"),
-            System.getProperty("java.vm.vendor"),
-            System.getProperty("os.name"),
-            Charset.defaultCharset().displayName(),
-            registrationService.ensureAdmin().getUsername(),
-            registrationService.ensureActuator().getUsername(),
-            cfg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

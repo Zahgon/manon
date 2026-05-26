@@ -30,118 +30,103 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.domain.Sort;
 import org.springframework.transaction.PlatformTransactionManager;
-
 import java.util.Collections;
 import java.util.Map;
 
-/** Keep recent user snapshots, then create snapshot of all existing users. */
+/**
+ * Keep recent user snapshots, then create snapshot of all existing users.
+ */
 @Configuration
 @RequiredArgsConstructor
 public class UserSnapshotJobConfig {
 
     public static final String JOB_NAME = "userSnapshotJob";
+
     public static final String JOB_STEP0_KEEP_RECENT_NAME = "userSnapshotJobStepKeepRecent";
+
     public static final String JOB_STEP1_SNAPSHOT_NAME = "userSnapshotJobStepSnapshot";
+
     public static final String JOB_STEP2_STATS_NAME = "userSnapshotJobStepStats";
 
     private static final Map<String, Sort.Direction> SORT = Collections.singletonMap("id", Sort.Direction.ASC);
 
     private final Cfg cfg;
+
     private final JobRepository jobRepository;
+
     private final JobListener jobListener;
+
     private final ChunkFlushListener chunkFlushListener;
+
     private final UserRepository userRepository;
+
     private final UserSnapshotRepository userSnapshotRepository;
+
     private final UserSnapshotService userSnapshotService;
+
     private final UserStatsService userStatsService;
+
     private final PlatformTransactionManager platformTransactionManager;
 
     @Bean(JOB_NAME)
     Job userSnapshotJob() {
-        JobBuilder jbf = new JobBuilder(JOB_NAME, jobRepository);
-        return jbf.incrementer(new RunIdIncrementer())
-            .listener(jobListener)
-            .start(userSnapshotJobStepKeepRecent())
-            .next(userSnapshotJobStepSnapshot())
-            .next(userSnapshotJobStepStats())
-            .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //
     // userSnapshotJobStepKeepRecent
     //
-
     public Step userSnapshotJobStepKeepRecent() {
-        return new StepBuilder(JOB_STEP0_KEEP_RECENT_NAME, jobRepository)
-            .tasklet(new FlushTasklet(), platformTransactionManager)
-            .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private class FlushTasklet implements Tasklet {
+
         @Override
         public RepeatStatus execute(@NotNull StepContribution contribution, @NotNull ChunkContext chunkContext) {
-            userSnapshotService.deleteToday();
-            userSnapshotService.keepRecent(cfg.getBatchUserSnapshotSnapshotMaxAge());
-            return RepeatStatus.FINISHED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     //
     // userSnapshotJobStepSnapshot
     //
-
     public Step userSnapshotJobStepSnapshot() {
-        return new StepBuilder(JOB_STEP1_SNAPSHOT_NAME, jobRepository)
-            .<UserEntity, UserSnapshotEntity>chunk(cfg.getBatchUserSnapshotChunk(), platformTransactionManager)
-            .reader(reader())
-            .processor(processor())
-            .writer(writer())
-            .listener(chunkFlushListener)
-            .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RepositoryItemReader<UserEntity> reader() {
-        RepositoryItemReader<UserEntity> reader = new RepositoryItemReader<>();
-        reader.setRepository(userRepository);
-        reader.setSort(SORT);
-        reader.setMethodName("findAll");
-        reader.setPageSize(cfg.getBatchUserSnapshotChunk());
-        return reader;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ItemProcessor<UserEntity, UserSnapshotEntity> processor() {
-        return new UserItemProcessor();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class UserItemProcessor implements ItemProcessor<UserEntity, UserSnapshotEntity> {
+
         @Override
         public UserSnapshotEntity process(@NotNull UserEntity item) {
-            return UserMapper.MAPPER.toUserSnapshotEntity(item);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public RepositoryItemWriter<UserSnapshotEntity> writer() {
-        RepositoryItemWriter<UserSnapshotEntity> writer = new RepositoryItemWriter<>();
-        writer.setRepository(userSnapshotRepository);
-        writer.setMethodName("save");
-        return writer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //
     // userSnapshotJobStepStats
     //
-
     public Step userSnapshotJobStepStats() {
-        return new StepBuilder(JOB_STEP2_STATS_NAME, jobRepository)
-            .tasklet(new StatsTasklet(), platformTransactionManager)
-            .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private class StatsTasklet implements Tasklet {
+
         @Override
         public RepeatStatus execute(@NotNull StepContribution contribution, @NotNull ChunkContext chunkContext) {
-            userStatsService.persist(UserStatsEntity.builder().nbUsers(userSnapshotService.countToday()).build());
-            return RepeatStatus.FINISHED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

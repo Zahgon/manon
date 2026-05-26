@@ -10,7 +10,6 @@ import manon.service.user.UserService;
 import manon.util.ExistForTesting;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.Arrays;
 import java.util.List;
 
@@ -20,32 +19,21 @@ import java.util.List;
 public class FriendshipEventServiceImpl implements FriendshipEventService {
 
     private final FriendshipEventRepository friendshipEventRepository;
+
     private final UserService userService;
 
     @Override
     public List<FriendshipEventEntity> findAllFriendshipEventsByUserOrderByCreationDateDesc(long userId) {
-        return friendshipEventRepository.findAllByUserOrderByCreationDateDesc(userId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void registerEvents(long userIdFrom, long userIdTo, FriendshipEventCode eventCodeFrom, FriendshipEventCode eventCodeTo) {
-        UserEntity userFrom = userService.readOne(userIdFrom);
-        UserEntity userTo = userService.readOne(userIdTo);
-        friendshipEventRepository.saveAll(Arrays.asList(
-            FriendshipEventEntity.builder()
-                .user(userFrom)
-                .friend(userTo)
-                .code(eventCodeFrom)
-                .build(),
-            FriendshipEventEntity.builder()
-                .user(userTo)
-                .friend(userFrom)
-                .code(eventCodeTo)
-                .build()
-        ));
-        keepEvents(userIdFrom, userIdTo);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Keep only {@link FriendshipEventEntity.Validation#MAX_EVENTS_PER_USER} recent friendshipEvents on users. */
+    /**
+     * Keep only {@link FriendshipEventEntity.Validation#MAX_EVENTS_PER_USER} recent friendshipEvents on users.
+     */
     private void keepEvents(long... userIds) {
         for (long userId : userIds) {
             List<FriendshipEventEntity> events = friendshipEventRepository.findAllByUserOrderByCreationDateDesc(userId);
@@ -58,12 +46,12 @@ public class FriendshipEventServiceImpl implements FriendshipEventService {
     @Override
     @ExistForTesting(why = "FriendshipWSIntegrationTest")
     public long countAllFriendshipEventsByUser(long userId) {
-        return friendshipEventRepository.countAllByUser(userId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @ExistForTesting(why = "FriendshipWSIntegrationTest")
     public void deleteAll() {
-        friendshipEventRepository.deleteAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

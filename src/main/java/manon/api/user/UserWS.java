@@ -24,12 +24,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-
 import static manon.app.Globals.API.API_USER;
 import static manon.util.Tools.Media.JSON;
 import static org.springframework.http.HttpStatus.CREATED;
 
-/** User API. */
+/**
+ * User API.
+ */
 @Tag(name = "Register new user and manipulate own user data. Used by: registered users, except registration that is public.")
 @RestController
 @RequestMapping(value = API_USER)
@@ -38,59 +39,61 @@ import static org.springframework.http.HttpStatus.CREATED;
 public class UserWS {
 
     private final RegistrationService registrationService;
+
     private final UserService userService;
 
-    /** Register a new user. */
+    /**
+     * Register a new user.
+     */
     @Operation(summary = "Register and return a new user. This endpoint is public.")
     @PostMapping(consumes = JSON)
     @ResponseStatus(CREATED)
     public UserDto register(@RequestBody @Validated UserLogin userLogin) {
-        log.debug("user registration with {}", userLogin);
-        UserEntity res = registrationService.registerPlayer(userLogin.getUsername(), userLogin.getPassword());
-        return UserMapper.MAPPER.toUserDto(res);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Unregister a user. */
+    /**
+     * Unregister a user.
+     */
     @Operation(summary = "Unregister me.")
     @DeleteMapping
     public void delete(@AuthenticationPrincipal UserSimpleDetails user) {
-        log.debug("user {} deletes himself", user.getIdentity());
-        registrationService.delete(user.getUserId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Get user. */
+    /**
+     * Get user.
+     */
     @Operation(summary = "Get my user information.")
     @GetMapping
     public UserDto read(@AuthenticationPrincipal UserSimpleDetails user) {
-        log.debug("user {} reads his user", user.getIdentity());
-        UserEntity res = userService.readOne(user.getUserId());
-        return UserMapper.MAPPER.toUserDto(res);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Get user and linked user snapshots. */
+    /**
+     * Get user and linked user snapshots.
+     */
     @Operation(summary = "Get my user information and linked user snapshots.")
     @GetMapping("/include/usersnapshots")
     public UserWithSnapshotsDto readAndIncludeUserSnapshots(@AuthenticationPrincipal UserSimpleDetails user) {
-        log.debug("user {} reads his user", user.getIdentity());
-        return userService.readOneAndFetchUserSnapshotDtos(user.getUserId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Update one user's user field. */
+    /**
+     * Update one user's user field.
+     */
     @Operation(summary = "Update my user data.")
     @PutMapping(value = "/field", consumes = JSON)
-    public void update(@AuthenticationPrincipal UserSimpleDetails user,
-                       @RequestBody @Validated UserUpdateForm userUpdateForm) {
-        log.debug("user {} updates his user with {}", user.getIdentity(), userUpdateForm);
-        userService.update(user.getUserId(), userUpdateForm);
+    public void update(@AuthenticationPrincipal UserSimpleDetails user, @RequestBody @Validated UserUpdateForm userUpdateForm) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Update current user's password. */
+    /**
+     * Update current user's password.
+     */
     @Operation(summary = "Update my user password.")
     @PutMapping(value = "/password", consumes = JSON)
-    public void updatePassword(@AuthenticationPrincipal UserSimpleDetails user,
-                               @RequestBody @Validated UserPasswordUpdateForm userPasswordUpdateForm) {
-        log.debug("user {} updates his password", user.getIdentity());
-        userService.validatePassword(userPasswordUpdateForm.getOldPassword(), user.getUser().getPassword());
-        userService.encodeAndSetPassword(user.getUserId(), userPasswordUpdateForm.getNewPassword());
+    public void updatePassword(@AuthenticationPrincipal UserSimpleDetails user, @RequestBody @Validated UserPasswordUpdateForm userPasswordUpdateForm) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

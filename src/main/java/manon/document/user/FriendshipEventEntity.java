@@ -25,17 +25,15 @@ import manon.model.user.FriendshipEventCode;
 import manon.util.Tools;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
-
 import java.io.Serializable;
 import java.time.LocalDateTime;
-
 import static lombok.AccessLevel.PRIVATE;
 
 @Entity(name = "FriendshipEvent")
 @Table(name = "friendship_event")
 @Getter
 @ToString
-@EqualsAndHashCode(exclude = {"id", "creationDate"})
+@EqualsAndHashCode(exclude = { "id", "creationDate" })
 @Builder(toBuilder = true)
 @AllArgsConstructor
 @NoArgsConstructor
@@ -65,13 +63,12 @@ public class FriendshipEventEntity implements Serializable {
 
     @PrePersist
     public void prePersist() {
-        if (creationDate == null) {
-            creationDate = Tools.now();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NoArgsConstructor(access = PRIVATE)
     public static final class Validation {
+
         public static final int MAX_EVENTS_PER_USER = 30;
     }
 }

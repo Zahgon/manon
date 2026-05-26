@@ -17,9 +17,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
 import java.util.List;
-
 import static manon.app.Globals.API.API_USER;
 
 @Tag(name = "Friendship operations between users. Used by: registered users.")
@@ -30,67 +28,69 @@ import static manon.app.Globals.API.API_USER;
 public class FriendshipWS {
 
     private final FriendshipService friendshipService;
+
     private final FriendshipRequestService friendshipRequestService;
 
-    /** Create a friendship request to another user. */
+    /**
+     * Create a friendship request to another user.
+     */
     @Operation(summary = "Create a friendship request to another user.")
     @PostMapping("/askfriendship/user/{id}")
-    public void askFriendship(@AuthenticationPrincipal UserSimpleDetails user,
-                              @PathVariable("id") long id) {
-        log.debug("user {} asks friendship request to user {}", user.getIdentity(), id);
-        friendshipRequestService.askFriendship(user.getUser().getId(), id);
+    public void askFriendship(@AuthenticationPrincipal UserSimpleDetails user, @PathVariable("id") long id) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Accept a friendship request from another user. */
+    /**
+     * Accept a friendship request from another user.
+     */
     @Operation(summary = "Accept a friendship request from another user.")
     @PostMapping("/acceptfriendship/user/{id}")
-    public void acceptFriendshipRequest(@AuthenticationPrincipal UserSimpleDetails user,
-                                        @PathVariable("id") long id) {
-        log.debug("user {} accepts friendship request from user {}", user.getIdentity(), id);
-        friendshipRequestService.acceptFriendshipRequest(id, user.getUser().getId());
+    public void acceptFriendshipRequest(@AuthenticationPrincipal UserSimpleDetails user, @PathVariable("id") long id) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Reject a friendship request from another user. */
+    /**
+     * Reject a friendship request from another user.
+     */
     @Operation(summary = "Reject a friendship request from another user.")
     @PostMapping("/rejectfriendship/user/{id}")
-    public void rejectFriendshipRequest(@AuthenticationPrincipal UserSimpleDetails user,
-                                        @PathVariable("id") long id) {
-        log.debug("user {} rejects friendship request from user {}", user.getIdentity(), id);
-        friendshipRequestService.rejectFriendshipRequest(id, user.getUser().getId());
+    public void rejectFriendshipRequest(@AuthenticationPrincipal UserSimpleDetails user, @PathVariable("id") long id) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Cancel a friendship request to another user. */
+    /**
+     * Cancel a friendship request to another user.
+     */
     @Operation(summary = "Cancel a friendship request to another user.")
     @PostMapping("/cancelfriendship/user/{id}")
-    public void cancelFriendshipRequest(@AuthenticationPrincipal UserSimpleDetails user,
-                                        @PathVariable("id") long id) {
-        log.debug("user {} cancels friendship request to user {}", user.getIdentity(), id);
-        friendshipRequestService.cancelFriendshipRequest(user.getUser().getId(), id);
+    public void cancelFriendshipRequest(@AuthenticationPrincipal UserSimpleDetails user, @PathVariable("id") long id) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Delete an existing friendship relation with another user. */
+    /**
+     * Delete an existing friendship relation with another user.
+     */
     @Operation(summary = "Delete an existing friendship relation with another user.")
     @PostMapping("/revokefriendship/user/{id}")
-    public void revokeFriendship(@AuthenticationPrincipal UserSimpleDetails user,
-                                 @PathVariable("id") long id) {
-        log.debug("user {} deletes friendship with user {}", user.getIdentity(), id);
-        friendshipService.revokeFriendship(user.getUser().getId(), id);
+    public void revokeFriendship(@AuthenticationPrincipal UserSimpleDetails user, @PathVariable("id") long id) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Get friends public information. */
+    /**
+     * Get friends public information.
+     */
     @Operation(summary = "Get friends public information. Returns complete list of friends.")
     @GetMapping("/friends")
     public List<UserPublicInfo> getFriends(@AuthenticationPrincipal UserSimpleDetails user) {
-        log.debug("user {} reads his friends", user.getIdentity());
-        return friendshipService.findAllPublicInfoFor(user.getUserId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Get friendship requests. */
+    /**
+     * Get friendship requests.
+     */
     @Operation(summary = "Get friendship requests.")
     @GetMapping("/friendshiprequests")
     public List<FriendshipRequestDto> getFriendshipRequests(@AuthenticationPrincipal UserSimpleDetails user) {
-        log.debug("user {} reads his friendship requests", user.getIdentity());
-        List<FriendshipRequestEntity> requests = friendshipRequestService.findAllFriendshipRequestsByRequestFromOrTo(user.getUserId());
-        return FriendshipMapper.MAPPER.toFriendshipRequestDto(requests);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

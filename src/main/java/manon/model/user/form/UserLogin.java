@@ -7,7 +7,6 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
 import static lombok.AccessLevel.PRIVATE;
 import static manon.document.user.UserEntity.Validation.PASSWORD_MAX_LENGTH;
 import static manon.document.user.UserEntity.Validation.PASSWORD_MIN_LENGTH;
@@ -37,9 +36,6 @@ public final class UserLogin {
 
     @Override
     public String toString() {
-        return "UserLogin{" +
-            "username='" + shortenLog(username) + '\'' +
-            ", password='" + shortenAndAnonymizeLog(password) + '\'' +
-            '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

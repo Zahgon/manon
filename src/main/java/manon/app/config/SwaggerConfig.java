@@ -16,10 +16,6 @@ public class SwaggerConfig {
 
     @Bean
     public OpenAPI openAPI() {
-        return new OpenAPI()
-            .info(new Info().title("Manon REST API")
-                .description("Some experimentation with Spring Boot, etc.")
-                .version(cfg.getVersion())
-                .license(new License().name("MIT").url("https://opensource.org/licenses/MIT")));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

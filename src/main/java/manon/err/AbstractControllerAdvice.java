@@ -6,6 +6,6 @@ package manon.err;
 public interface AbstractControllerAdvice {
 
     default ErrorResponse error(AbstractManagedException e) {
-        return new ErrorResponse(e.getErrorType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

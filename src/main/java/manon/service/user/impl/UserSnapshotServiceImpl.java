@@ -8,11 +8,9 @@ import manon.util.ExistForTesting;
 import manon.util.Tools;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
-
 import static manon.util.Tools.endOfDay;
 import static manon.util.Tools.startOfDay;
 
@@ -25,57 +23,57 @@ public class UserSnapshotServiceImpl implements UserSnapshotService {
 
     @Override
     public long countToday() {
-        return userSnapshotRepository.countAllByCreationDateBetween(startOfDay(), endOfDay());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteToday() {
-        userSnapshotRepository.deleteAllByCreationDateBetween(startOfDay(), endOfDay());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void keepRecent(Duration maxAge) {
-        userSnapshotRepository.deleteAllByCreationDateBeforeOrCreationDateAfter(Tools.startOfDay().minus(maxAge), endOfDay());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @ExistForTesting
     public long count() {
-        return userSnapshotRepository.count();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @ExistForTesting
     public Optional<UserSnapshotEntity> findOne(long id) {
-        return userSnapshotRepository.findById(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @ExistForTesting(why = "AbstractIntegrationTest")
     public List<UserSnapshotEntity> findAll() {
-        return userSnapshotRepository.findAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public UserSnapshotEntity persist(UserSnapshotEntity entity) {
-        return userSnapshotRepository.save(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @ExistForTesting
     public void persistAll(Iterable<UserSnapshotEntity> entities) {
-        userSnapshotRepository.saveAll(entities);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @ExistForTesting
     public void updateAll(Iterable<UserSnapshotEntity> entities) {
-        userSnapshotRepository.saveAll(entities);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @ExistForTesting(why = "AbstractIntegrationTest")
     public void deleteAll() {
-        userSnapshotRepository.deleteAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

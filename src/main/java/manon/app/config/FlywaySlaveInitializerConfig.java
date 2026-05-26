@@ -6,9 +6,7 @@ import org.flywaydb.core.Flyway;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Configuration;
-
 import javax.sql.DataSource;
-
 import static manon.app.Globals.Datasources.SPRINGBATCH_DATASOURCE;
 import static manon.app.Globals.Properties.ENABLE_FLYWAY_ON_BATCH_DATASOURCE;
 
@@ -17,6 +15,7 @@ import static manon.app.Globals.Properties.ENABLE_FLYWAY_ON_BATCH_DATASOURCE;
 public class FlywaySlaveInitializerConfig {
 
     private final Cfg cfg;
+
     private final DataSource sprinbatchDatasource;
 
     public FlywaySlaveInitializerConfig(Cfg cfg, @Qualifier(SPRINGBATCH_DATASOURCE) DataSource sprinbatchDatasource) {
@@ -26,11 +25,6 @@ public class FlywaySlaveInitializerConfig {
 
     @PostConstruct
     public void migrateFlyway() {
-        Flyway.configure()
-            .dataSource(sprinbatchDatasource)
-            .locations(cfg.getBatchFlywayLocation())
-            .baselineOnMigrate(cfg.getBatchFlywayBaselineOnMigrate())
-            .load()
-            .migrate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

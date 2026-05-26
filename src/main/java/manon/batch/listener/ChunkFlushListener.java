@@ -21,10 +21,6 @@ public class ChunkFlushListener implements ChunkListener {
 
     @Override
     public void afterChunk(@NotNull ChunkContext context) {
-        em.flush();
-        em.clear();
-        log.debug("flushed pending modifications in step {}, job {}",
-            context.getStepContext().getStepName(),
-            context.getStepContext().getJobName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

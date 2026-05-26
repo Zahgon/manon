@@ -21,17 +21,15 @@ import lombok.NoArgsConstructor;
 import lombok.ToString;
 import manon.model.user.RegistrationState;
 import manon.util.Tools;
-
 import java.io.Serializable;
 import java.time.LocalDateTime;
-
 import static jakarta.persistence.FetchType.LAZY;
 
 @Entity(name = "UserSnapshot")
 @Table(name = "user_snapshot")
 @Getter
 @ToString(exclude = "user")
-@EqualsAndHashCode(exclude = {"id", "user", "creationDate"})
+@EqualsAndHashCode(exclude = { "id", "user", "creationDate" })
 @Builder(toBuilder = true)
 @AllArgsConstructor
 @NoArgsConstructor
@@ -72,8 +70,6 @@ public class UserSnapshotEntity implements Serializable {
 
     @PrePersist
     public void prePersist() {
-        if (creationDate == null) {
-            creationDate = Tools.now();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

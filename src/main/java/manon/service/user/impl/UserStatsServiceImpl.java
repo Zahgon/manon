@@ -7,7 +7,6 @@ import manon.service.user.UserStatsService;
 import manon.util.ExistForTesting;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 
 @Service
@@ -19,24 +18,24 @@ public class UserStatsServiceImpl implements UserStatsService {
 
     @Override
     public void persist(UserStatsEntity entity) {
-        userStatsRepository.save(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    @ExistForTesting(why = {"UserSnapshotJobConfigIntegrationTest", "UserStatsServiceIntegrationTest"})
+    @ExistForTesting(why = { "UserSnapshotJobConfigIntegrationTest", "UserStatsServiceIntegrationTest" })
     public List<UserStatsEntity> findAll() {
-        return userStatsRepository.findAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @ExistForTesting(why = "UserStatsServiceIntegrationTest")
     public void persistAll(Iterable<UserStatsEntity> entities) {
-        userStatsRepository.saveAll(entities);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @ExistForTesting(why = "AbstractIntegrationTest")
     public void deleteAll() {
-        userStatsRepository.deleteAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

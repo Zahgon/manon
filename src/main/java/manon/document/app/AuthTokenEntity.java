@@ -18,17 +18,15 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 import manon.util.Tools;
-
 import java.io.Serializable;
 import java.time.LocalDateTime;
-
 import static manon.document.user.UserEntity.Validation.USERNAME_MAX_LENGTH;
 
 @Entity(name = "AuthToken")
 @Table(name = "auth_token")
 @Getter
 @ToString
-@EqualsAndHashCode(exclude = {"id", "creationDate"})
+@EqualsAndHashCode(exclude = { "id", "creationDate" })
 @Builder(toBuilder = true)
 @AllArgsConstructor
 @NoArgsConstructor
@@ -55,8 +53,6 @@ public class AuthTokenEntity implements Serializable {
 
     @PrePersist
     public void prePersist() {
-        if (creationDate == null) {
-            creationDate = Tools.now();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -30,11 +30,9 @@ import manon.model.user.RegistrationState;
 import manon.util.Tools;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
-
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.List;
-
 import static lombok.AccessLevel.PRIVATE;
 import static manon.document.user.UserEntity.Validation.EMAIL_MAX_LENGTH;
 import static manon.document.user.UserEntity.Validation.EMAIL_SIZE_ERRMSG;
@@ -52,11 +50,12 @@ import static manon.document.user.UserEntity.Validation.USERNAME_PATTERN_ERRMSG;
 import static manon.document.user.UserEntity.Validation.USERNAME_SIZE_ERRMSG;
 
 @Entity(name = "User")
-@Table(name = "user_") // 'user' is a reserved keyword in some db, like PostgreSQL
+// 'user' is a reserved keyword in some db, like PostgreSQL
+@Table(name = "user_")
 @QueryEntity
 @Getter
 @ToString(exclude = "userSnapshots")
-@EqualsAndHashCode(exclude = {"id", "userSnapshots", "creationDate"})
+@EqualsAndHashCode(exclude = { "id", "userSnapshots", "creationDate" })
 @Builder(toBuilder = true)
 @AllArgsConstructor
 @NoArgsConstructor
@@ -68,14 +67,18 @@ public class UserEntity implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
-    /** Unique, uppercase and not modifiable login name. */
+    /**
+     * Unique, uppercase and not modifiable login name.
+     */
     @NotNull(message = USERNAME_SIZE_ERRMSG)
     @Size(min = USERNAME_MIN_LENGTH, max = USERNAME_MAX_LENGTH, message = USERNAME_SIZE_ERRMSG)
     @Pattern(regexp = USERNAME_PATTERN, message = USERNAME_PATTERN_ERRMSG)
     @Column(nullable = false, length = USERNAME_MAX_LENGTH, unique = true, updatable = false)
     private String username;
 
-    /** Comma separated list of authorities. */
+    /**
+     * Comma separated list of authorities.
+     */
     @Column(nullable = false)
     private String authorities;
 
@@ -90,13 +93,17 @@ public class UserEntity implements Serializable {
     @JdbcTypeCode(SqlTypes.VARCHAR)
     private RegistrationState registrationState;
 
-    /** A non-unique name that can change, NOT mandatory. */
+    /**
+     * A non-unique name that can change, NOT mandatory.
+     */
     @Size(max = NICKNAME_MAX_LENGTH, message = NICKNAME_SIZE_ERRMSG)
     @Pattern(regexp = NICKNAME_PATTERN, message = NICKNAME_PATTERN_ERRMSG)
     @Column(length = NICKNAME_MAX_LENGTH)
     private String nickname;
 
-    /** Email. */
+    /**
+     * Email.
+     */
     @Size(max = EMAIL_MAX_LENGTH, message = EMAIL_SIZE_ERRMSG)
     @Column(length = EMAIL_MAX_LENGTH)
     private String email;
@@ -111,32 +118,41 @@ public class UserEntity implements Serializable {
 
     @PrePersist
     public void prePersist() {
-        if (creationDate == null) {
-            creationDate = Tools.now();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@link UserEntity} fields validation rules. */
+    /**
+     * {@link UserEntity} fields validation rules.
+     */
     @NoArgsConstructor(access = PRIVATE)
     public static final class Validation {
+
         public static final String USERNAME_PATTERN = "^[A-Z0-9_\\-\\u0020]*$";
+
         public static final String USERNAME_PATTERN_ERRMSG = "USERNAME_PATTERN";
 
         public static final int USERNAME_MIN_LENGTH = 3;
+
         public static final int USERNAME_MAX_LENGTH = 24;
+
         public static final String USERNAME_SIZE_ERRMSG = "USERNAME_SIZE";
 
         public static final String NICKNAME_PATTERN = "^[a-zA-Z0-9_\\-\\u0020]*$";
+
         public static final String NICKNAME_PATTERN_ERRMSG = "NICKNAME_PATTERN";
 
         public static final int NICKNAME_MAX_LENGTH = 24;
+
         public static final String NICKNAME_SIZE_ERRMSG = "NICKNAME_SIZE";
 
         public static final int EMAIL_MAX_LENGTH = 256;
+
         public static final String EMAIL_SIZE_ERRMSG = "EMAIL_SIZE";
 
         public static final int PASSWORD_MIN_LENGTH = 4;
+
         public static final int PASSWORD_MAX_LENGTH = 256;
+
         public static final String PASSWORD_SIZE_ERRMSG = "PASSWORD_SIZE";
     }
 }

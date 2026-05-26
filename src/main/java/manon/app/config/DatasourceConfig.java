@@ -6,9 +6,7 @@ import org.springframework.boot.jdbc.DataSourceBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
-
 import javax.sql.DataSource;
-
 import static manon.app.Globals.Datasources.MAIN_DATASOURCE;
 import static manon.app.Globals.Datasources.SPRINGBATCH_DATASOURCE;
 
@@ -23,7 +21,7 @@ public class DatasourceConfig {
     @Primary
     @ConfigurationProperties(prefix = "spring.datasource")
     public DataSource metierDataSource() {
-        return DataSourceBuilder.create().build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -33,6 +31,6 @@ public class DatasourceConfig {
     @BatchDataSource
     @ConfigurationProperties(prefix = "manon.batch.datasource")
     public DataSource jobDataSource() {
-        return DataSourceBuilder.create().build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: MIT
-
 package manon.util;
 
 import java.nio.charset.StandardCharsets;
@@ -24,15 +23,6 @@ public class HashUtils {
      * See <a href="https://security.stackexchange.com/questions/39849/does-bcrypt-have-a-maximum-password-length">security.stackexchange.com</a>.
      */
     public static String hashRawPassword(String password) {
-        byte[] hash = sha256MessageDigest.get().digest(password.getBytes(StandardCharsets.UTF_8));
-        StringBuilder hexString = new StringBuilder(2 * hash.length);
-        for (byte b : hash) {
-            String hex = Integer.toHexString(0xff & b);
-            if (hex.length() == 1) {
-                hexString.append('0');
-            }
-            hexString.append(hex);
-        }
-        return hexString.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,16 +18,17 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 import manon.util.Tools;
-
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
-/** Statistics on all users. */
+/**
+ * Statistics on all users.
+ */
 @Entity(name = "UserStats")
 @Table(name = "user_stats")
 @Getter
 @ToString
-@EqualsAndHashCode(exclude = {"id", "creationDate"})
+@EqualsAndHashCode(exclude = { "id", "creationDate" })
 @Builder(toBuilder = true)
 @AllArgsConstructor
 @NoArgsConstructor
@@ -49,8 +50,6 @@ public class UserStatsEntity implements Serializable {
 
     @PrePersist
     public void prePersist() {
-        if (creationDate == null) {
-            creationDate = Tools.now();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
